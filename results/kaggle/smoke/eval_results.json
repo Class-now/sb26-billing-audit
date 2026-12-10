@@ -1,0 +1,42 @@
+[
+ {
+  "key": "building_train_8/singapore_1",
+  "error": "Traceback (most recent call last):\n  File \"/kaggle/working/runner.py\", line 30, in run_one\n    env = ev.load_hybrid_environment(input_dir / 'config.gin')\n  File \"/kaggle/working/sbk/smart_buildings/evaluate.py\", line 288, in load_hybrid_environment\n    gin.parse_config_file(str(gin_config_file))\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/gin/config.py\", line 2457, in parse_config_file\n    raise IOError(err_str.format(config_file, prefixes))\nOSError: Unable to open file: smart_buildings/training_scenarios/building_train_8/singapore_1/config.gin. Searched config paths: [''].\n",
+  "wall": 0.0036020278930664062
+ },
+ {
+  "key": "building_train_5/fairbanks_1",
+  "error": "Traceback (most recent call last):\n  File \"/kaggle/working/runner.py\", line 30, in run_one\n    env = ev.load_hybrid_environment(input_dir / 'config.gin')\n  File \"/kaggle/working/sbk/smart_buildings/evaluate.py\", line 288, in load_hybrid_environment\n    gin.parse_config_file(str(gin_config_file))\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/gin/config.py\", line 2457, in parse_config_file\n    raise IOError(err_str.format(config_file, prefixes))\nOSError: Unable to open file: smart_buildings/training_scenarios/building_train_5/fairbanks_1/config.gin. Searched config paths: [''].\n",
+  "wall": 0.003383636474609375
+ },
+ {
+  "key": "building_train_1/atlanta_2",
+  "mean_reward": -2.817060093068196e-05,
+  "num_steps": 288,
+  "sec_per_step": 0.10745829261011547,
+  "wall": 40.09174203872681,
+  "mean_normalized_productivity_regret": 0.0,
+  "mean_normalized_energy_cost": 3.712924089743158e-05,
+  "mean_normalized_carbon_emission": 0.00010372376285279945,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_2/denver_8",
+  "mean_reward": -0.0037742030063630714,
+  "num_steps": 288,
+  "sec_per_step": 0.18624188585413826,
+  "wall": 66.20179533958435,
+  "mean_normalized_productivity_regret": -0.0026451237499713898,
+  "mean_normalized_energy_cost": 0.00378091134558013,
+  "mean_normalized_carbon_emission": 0.007154731875592309,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ }
+]

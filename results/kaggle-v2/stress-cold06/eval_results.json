@@ -1,0 +1,92 @@
+[
+ {
+  "key": "stress_b3/stress_fairbanks_m8_1",
+  "mean_reward": -0.025888843749217336,
+  "num_steps": 2016,
+  "sec_per_step": 0.16511884946671743,
+  "wall": 373.07556891441345,
+  "mean_normalized_productivity_regret": -0.00494136587281352,
+  "mean_normalized_energy_cost": 0.03306157722751763,
+  "mean_normalized_carbon_emission": 0.08155854388639584,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b1/stress_fairbanks_m8_1",
+  "mean_reward": -0.06893946744810905,
+  "num_steps": 2016,
+  "sec_per_step": 0.19150374072884757,
+  "wall": 429.02477955818176,
+  "mean_normalized_productivity_regret": -0.001711866169886983,
+  "mean_normalized_energy_cost": 0.09779412420591994,
+  "mean_normalized_carbon_emission": 0.24176761388825402,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b2/stress_fairbanks_m8_1",
+  "mean_reward": -0.03505915039282367,
+  "num_steps": 2016,
+  "sec_per_step": 0.2239912272918792,
+  "wall": 503.8079481124878,
+  "mean_normalized_productivity_regret": -0.005048978749206822,
+  "mean_normalized_energy_cost": 0.04617361517386512,
+  "mean_normalized_carbon_emission": 0.11397520091874852,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b4/stress_fairbanks_m8_1",
+  "mean_reward": -0.04250494917541151,
+  "num_steps": 2016,
+  "sec_per_step": 0.24261551362181466,
+  "wall": 548.9588568210602,
+  "mean_normalized_productivity_regret": -0.007255874684217035,
+  "mean_normalized_energy_cost": 0.05456392675645951,
+  "mean_normalized_carbon_emission": 0.1361931946071092,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b6/stress_fairbanks_m8_1",
+  "mean_reward": -0.052520923358929036,
+  "num_steps": 2016,
+  "sec_per_step": 0.06829019967052671,
+  "wall": 157.5765359401703,
+  "mean_normalized_productivity_regret": -0.0043164329244869725,
+  "mean_normalized_energy_cost": 0.07172124049171429,
+  "mean_normalized_carbon_emission": 0.1779340777174805,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b5/stress_fairbanks_m8_1",
+  "mean_reward": -0.06596677190369908,
+  "num_steps": 2016,
+  "sec_per_step": 0.12235406431413832,
+  "wall": 280.7780091762543,
+  "mean_normalized_productivity_regret": -0.015624968876571594,
+  "mean_normalized_energy_cost": 0.0828387010300474,
+  "mean_normalized_carbon_emission": 0.20012025259860358,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ }
+]

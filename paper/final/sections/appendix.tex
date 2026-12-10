@@ -1,0 +1,38 @@
+\section{Reproducibility}
+\label{app:repro}
+
+\paragraph{Code.} The policies, the evaluation runner, the generators of the stress and hold-out sets, the logging scripts and the scripts that regenerate every table and figure of this paper, together with the per-scenario results they read, are at \url{https://github.com/Class-now/sb26-billing-audit}. The competition data are not redistributed; the generators rebuild both scenario sets from the starter kit.
+
+\paragraph{Runs.} All policies are single Python files that subclass the public controllers. The evaluation notebook (\texttt{tools/kaggle\_eval.py}) copies the competition simulator to local disk, merges an attached scenario set if one is given, runs 30 scenarios in four worker processes on a Kaggle CPU notebook and writes one JSON file with per-scenario scores and the reward decomposition. A 30-day run takes about 3.4 hours and a one-week stress run about 50 minutes. The simulator is deterministic given the scenario files: the generator writes the convection seed (5) and the occupancy model into each \texttt{config.gin}, and the runner draws no further random numbers. Results for the original and the fixed simulator are stored separately, and \texttt{tools/paper\_tables.py} and \texttt{tools/paper\_figures.py} regenerate the tables and figures from them. The step-level traces of Sections~\ref{sec:audit} and~\ref{sec:remaining} are written by logging scripts that record, per step, coil heat, discharge and return temperatures, gas, pump power and zone temperatures.
+
+\paragraph{Stress set} (\texttt{tools/gen\_stress\_set.py}, 20 November). Each of the six training buildings is copied with seed $100+i$; the generator rejects seeds that produce a zone below 20\,m$^2$, and the seeds it accepted are 100, 102, 3104, 4122, 112 and 9113. Width, height, minimum and maximum room size and the six material constants are multiplied in turn by the pattern $(1.12, 0.88, 1.06, 0.94, 1.12, 0.88, 1.00, 1.06, 0.94)$, starting at position $i$; the floor count of buildings 1, 3 and 5 changes by one. Weathers: Fairbanks shifted by $-8$\,K from 1 January, Minneapolis from 19 February and 6 August, Phoenix $+4$\,K from 16 July, Singapore $+2$\,K from 30 April (dew point shifted with the air temperature); 2{,}016 steps (one week) each.
+
+\paragraph{Hold-out set} (\texttt{tools/gen\_holdout\_set.py}, 10 December). Seeds $300+i$, accepted as 300, 302, 302, 303, 305 and 305; pattern $(0.92, 1.08, 0.96, 1.04, 0.90, 1.10, 1.00, 0.95, 1.05)$; the floor count of buildings 2, 4 and 6 changes by one. Weathers: Minneapolis from 29 October, Fairbanks $-4$\,K from 12 February, Denver $-5$\,K from 9 April, Atlanta $+3$\,K from 9 July, Singapore $+1$\,K from 3 September; 8{,}640 steps (30 days) each.
+
+\paragraph{Parameters of the final controller.}
+\label{app:params}
+Table~\ref{tab:params} lists every tunable parameter of srr-s255. Only the two standby values differ from penguin069's notebook. The remaining internal constants (for example the 308.15\,K discharge cap, the recirculation grid and the identification thresholds) are class attributes of the public code and are unchanged. No value depends on the building or the climate.
+
+\begin{table}[h]
+\centering
+\caption{Tunable parameters of srr-s255. Values marked * differ from the public srr controller (274 and 307\,K).}
+\label{tab:params}
+\small
+\begin{tabular}{lr@{\hspace{2em}}lr}
+\toprule
+Parameter & Value & Parameter & Value \\
+\midrule
+comfort margin (K) & 0.08 & gas cost ratio & 0.3 \\
+pre-conditioning (h) & 1.0 & hot-water target (K) & 345.0 \\
+recovery steps & 1.0 & standby minimum (K) & 255.0* \\
+RLS forgetting factor & 0.997 & standby maximum (K) & 315.0* \\
+model residual gain & 0.16 & observation delay (steps) & 1 \\
+comfort cost & 65{,}000 & response scale & 0.75 \\
+disturbance rate & 0.35 & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Use of AI assistants}
+
+Claude (Anthropic) assisted with code, experiments and drafting. Codex (OpenAI) assisted with the Round~2 verification and final revision. The base controllers are public notebooks by other participants, used unchanged and cited.

@@ -1,0 +1,19 @@
+\section{A billing audit on the original simulator}
+\label{sec:audit}
+
+\paragraph{The billing identity.} In the original simulator the hot-water plant returns water at $T_\mathrm{ret} = T_\mathrm{tank} - Q/(c\dot m)$, where $Q$ is the heat taken by the reheat coils and $c\dot m$ the water heat-capacity flow, and bills gas for raising the return water back to the setpoint:
+\begin{equation}
+  \mathrm{gas} = \max\!\bigl(0,\; c\dot m\,(\max(T_\mathrm{set}, T_\mathrm{ret}) - T_\mathrm{ret}) + \mathrm{loss} + \mathrm{tank}\bigr).
+\end{equation}
+While $T_\mathrm{ret} < T_\mathrm{set}$ this equals $Q - c\dot m\,(T_\mathrm{tank} - T_\mathrm{set}) + \mathrm{loss} + \mathrm{tank}$. Two further facts of the simulator matter. Each reheat coil is capped by a 308.15\,K discharge temperature, so once its valve is open the heat delivered is set on the air side and extra water only widens $c\dot m(T_\mathrm{tank}-T_\mathrm{set})$. Pump power depends on flow only. If the tank is warmer than the setpoint, increasing flow can raise the return temperature to the setpoint. The return-water term is then zero even while the tank supplies heat.
+
+\paragraph{Discharge-billing test.} The public lineage already held the tank in a 340--350\,K band (\emph{hs340}, 0.00549). On \emph{discharge} steps (setpoint 310\,K) we opened the valves of all reheating zones fully, reduced the dampers of water-limited zones so the same net heat arrived at the discharge cap, and chose the smallest differential pressure with $c\dot m(T_\mathrm{tank}-310) \ge 1.15\sum Q$ (\emph{flood}). In one week of Fairbanks this cut mean gas on discharge steps from 79.1\,kW to 2.3\,kW; the median return temperature rose from 277\,K to 315\,K, above the setpoint in 73\% of steps (Figure~\ref{fig:release}). Refinements of the same idea---a narrower storage band at 348--350\,K, and a 15\,K lower bound on discharge steps (\emph{bank15})---reached 0.00461, 0.00446 and 0.00418 on all 30 scenarios: $-24\%$ against hs340. The band is best near 348\,K because the tank cools by about 0.5\,K per discharge step and heats by about 2.5\,K per charging step, which sets the duty cycle.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\linewidth]{fig_release_return}
+  \caption{Original simulator, Fairbanks 1, one week: return-water temperature on discharge steps with flow. Flooding the coils lifts the median return temperature from 277\,K (hs340) to 315\,K, above the 310\,K setpoint, where the return-water term is zero (mean total gas falls from 79.1 to 2.3\,kW).}
+  \label{fig:release}
+\end{figure}
+
+\paragraph{Why we suspected it, and when.} Three signs pointed at the billing rather than at control: the gain was concentrated in Fairbanks; it was written entirely in the gas term and in one bracket of one formula; and the physically delivered heat to the zones did not change. The unchanged coil output identified where to inspect the simulated energy balance. We did not find the flaw first. The Round~One papers that describe it were written for the Round~One deadline of 13 November~\cite{shieh2026online,rudra2026diagnosing}, and the organisers committed the fix to the starter kit on 16 November. Our tank experiments ran from 15 to 19 November on the original simulator, and we learned of the fix on 19 November, when a Kaggle score diverged from our local run of the same notebook. What this section adds is the size of the effect for a public controller lineage and its location by climate and billing term.

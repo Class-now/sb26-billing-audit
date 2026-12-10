@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+paper/final/main.pdf
+paper/final/*.aux
+paper/final/*.log

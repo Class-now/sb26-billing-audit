@@ -1,0 +1,46 @@
+\documentclass{article}
+
+\PassOptionsToPackage{numbers, compress}{natbib}
+\usepackage[main,final]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+
+\graphicspath{{../figures/}}
+
+\title{Where the Score Comes From: A Component and Billing Audit of Analytical HVAC Control Before and After a Simulator Fix}
+
+\author{%
+  Shotaro Takakura \\
+  Kokugakuin University, Tokyo, Japan
+}
+
+\begin{document}
+
+\maketitle
+
+\input{sections/abstract}
+\input{sections/intro}
+\input{sections/setting}
+\input{sections/audit}
+\input{sections/fix}
+\input{sections/remaining}
+\input{sections/final}
+\input{sections/conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references.bib}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

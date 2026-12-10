@@ -1,0 +1,12 @@
+\section{Where the remaining loss is}
+\label{sec:remaining}
+
+On the fixed simulator, Fairbanks carries 42.6\% of the absolute reward of hs340, followed by Phoenix (19.1\%), Singapore (16.1\%), Atlanta (12.4\%) and Denver (9.9\%).
+
+\paragraph{Heating.} We split the coil heat of hs340 over one week in three scenarios. In Fairbanks 1 only 48.5\% of the coil heat ends up as net heat in the heated zones; 51.5\% warms the 30\% outside air that the air handler must take in, so every watt delivered to a room costs 2.06\,W of gas. This is structural: recirculation is at its hardware cap of 0.7, 97.2\% of the coil heat is delivered with the discharge temperature within 1\,K of its 308.15\,K cap, and occupied heated rooms sit at a median of 0.05\,K above the lower comfort bound. Each of the three levers one would reach for---more recirculation, hotter discharge, a smaller comfort margin---is already used by the base. Gas while the building is empty is 14.1\% of the total, 60\% of it in the three-hour start-up.
+
+\paragraph{Cooling.} In Phoenix 5 the supply-air setpoint of running cooling air handlers is at the action-space lower bound of 285\,K in 3{,}330 of 3{,}359 steps, and recirculation is at 0.7 in all of them. Shifting cooling into the cheaper morning does not pay: per watt of heat removed, the afternoon costs only 17\% (Phoenix) and 10\% (Singapore) more, mostly because of chiller efficiency rather than price, and the zones drift back by 0.88\,K per hour after the air handler stops. An upper bound for moving all afternoon cooling to the morning is below $5\times10^{-5}$ of the 30-scenario score.
+
+\input{../tables/tab_rejected}
+
+\paragraph{Interventions that fail.} Table~\ref{tab:rejected} lists every intervention that the decomposition suggested. Lowering the static pressure to 200\,Pa while heating saves 1.4\% of gas but multiplies regret by 3.8 in Fairbanks 1; restricted to steps where no heated damper would need to open beyond its limit, it never triggers, so the base already runs at the minimum pressure. Starting recovery later (0.5 or 0.25 instead of 1 hour) saves at most 0.7\% of gas and loses more in comfort. Lowering the standby band of the final controller from 255\,K to 250 or 245\,K gives identical scores to every digit. These are negative results, but informative ones: the analytical controller is at the limits that the building and the action space impose, and the next gain must reduce the heat demand itself rather than deliver it more cleverly.

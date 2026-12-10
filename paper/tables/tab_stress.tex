@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Stress (selection) set: 6 unseen buildings (dimensions and materials perturbed by up to $\pm$12\%, new seeds) $\times$ 5 harsh one-week weathers. Each cell: srr-s255 mean $|$reward$|$ and, in brackets, its relative difference to deepfine (negative = srr-s255 better). srr-s255 is better in 29 of 30 cells (two-sided sign test $p=5.8\times10^{-8}$, treating cells as independent) and in 6 of 6 buildings ($p=0.031$, the smallest value six buildings allow); the per-building difference ranges from $-4.4$\% to $-9.5$\%. The B3--Singapore score is 0.14\% higher before rounding. The bottom row scores hs340 on the same cells (difference to deepfine); against hs340, srr-s255 is better in 17 cells, worse in 4 and identical in 9 (sign test $p=0.007$), better in 6 of 6 buildings and $-8.7$\% overall. This set chose the second submission (Section~\ref{sec:final}); Table~\ref{tab:holdout} is the untouched test.}
+\label{tab:stress}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrr}
+\toprule
+Building & Fairbanks $-8$\,K & Minneapolis 2 & Minneapolis 6 & Phoenix $+4$\,K & Singapore $+2$\,K & All \\
+\midrule
+B1 & 0.0665 (-8\%) & 0.0261 (-6\%) & 0.0036 ($\pm$0\%) & 0.0177 (-4\%) & 0.0096 ($\pm$0\%) & 0.0247 (-6\%) \\
+B2 & 0.0349 (-12\%) & 0.0137 (-7\%) & 0.0023 (-2\%) & 0.0092 (-5\%) & 0.0051 (-1\%) & 0.0130 (-9\%) \\
+B3 & 0.0251 (-6\%) & 0.0076 (-7\%) & 0.0029 ($\pm$0\%) & 0.0094 ($\pm$0\%) & 0.0057 ($\pm$0\%) & 0.0101 (-4\%) \\
+B4 & 0.0428 (-8\%) & 0.0170 (-3\%) & 0.0018 (-1\%) & 0.0092 (-2\%) & 0.0048 ($\pm$0\%) & 0.0151 (-6\%) \\
+B5 & 0.0675 (-9\%) & 0.0269 (-7\%) & 0.0021 (-2\%) & 0.0130 (-5\%) & 0.0063 (-1\%) & 0.0231 (-8\%) \\
+B6 & 0.0515 (-13\%) & 0.0206 (-8\%) & 0.0026 (-2\%) & 0.0133 (-2\%) & 0.0067 (-1\%) & 0.0189 (-9\%) \\
+\midrule
+All, srr-s255 & 0.0481 (-10\%) & 0.0186 (-6\%) & 0.0026 (-1\%) & 0.0119 (-3\%) & 0.0064 ($\pm$0\%) & 0.0175 (-7\%) \\
+All, hs340 & 0.0562 (+6\%) & 0.0188 (-5\%) & 0.0026 ($\pm$0\%) & 0.0120 (-3\%) & 0.0064 ($\pm$0\%) & 0.0192 (+2\%) \\
+\bottomrule
+\end{tabular}}
+\end{table}

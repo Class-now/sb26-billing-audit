@@ -1,0 +1,10 @@
+\section{The fix removes the gain}
+\label{sec:fix}
+
+On 16 November the organisers' starter kit replaced the tank model by an energy balance, $C\,\dot T_\mathrm{tank} = Q_\mathrm{burner} - Q_\mathrm{coils} - Q_\mathrm{loss}$, with gas equal to burner heat~\cite{goldfeder2026smart}; a second change mixed return air by airflow. Competition data were replaced on 18 November and new submissions were scored on the fixed simulator. We re-ran every policy on all 30 scenarios with both versions (Table~\ref{tab:v2-audit}).
+
+\input{../tables/tab_v2_audit}
+
+The largest score increases for the tank variants occurred in Fairbanks (bank15 $\times4.15$, band348 $\times3.09$, hs340 $\times1.64$). Their scores in the two cooling climates rose by at most 5\%. The 30-scenario scores of deepfine and srr-s255 each changed by 0.00001. Because the tank and return-air changes shipped together, these comparisons measure their combined effect. On the fixed simulator the bank strategy is strictly harmful: raising the discharge floor now only overheats the zones ($-4.7\%$ in Fairbanks 1, $-23\%$ in Denver 2 over one week), and all tank strategies fall within $\pm1.5\%$ of each other because gas now equals the heat the zones actually receive.
+
+\paragraph{Lesson.} The score decomposition exposed the billing artefact by tracing it to one climate and one term while delivered heat stayed constant. We recommend that challenge participants report gains by climate and by billing term, and that organisers publish energy balances for every stored quantity the controller can manipulate.

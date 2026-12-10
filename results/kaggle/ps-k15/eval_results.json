@@ -1,0 +1,452 @@
+[
+ {
+  "key": "building_train_1/denver_7",
+  "mean_reward": -0.0016345551987717079,
+  "num_steps": 8640,
+  "sec_per_step": 0.15139265099057445,
+  "wall": 1374.3982400894165,
+  "mean_normalized_productivity_regret": -8.278756337566321e-05,
+  "mean_normalized_energy_cost": 0.003274572482261975,
+  "mean_normalized_carbon_emission": 0.004649840824718181,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_1/atlanta_2",
+  "mean_reward": -0.002793495972190596,
+  "num_steps": 8640,
+  "sec_per_step": 0.1514644681027642,
+  "wall": 1375.0500440597534,
+  "mean_normalized_productivity_regret": -4.435815395182156e-05,
+  "mean_normalized_energy_cost": 0.006490373519325119,
+  "mean_normalized_carbon_emission": 0.007344031896637817,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_1/phoenix_5",
+  "mean_reward": -0.014457137203339071,
+  "num_steps": 8640,
+  "sec_per_step": 0.15243220061615662,
+  "wall": 1386.0942447185516,
+  "mean_normalized_productivity_regret": -0.00023935452626554788,
+  "mean_normalized_energy_cost": 0.05809042164160987,
+  "mean_normalized_carbon_emission": 0.013477200775815669,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_1/fairbanks_1",
+  "mean_reward": -0.045041912648494636,
+  "num_steps": 8640,
+  "sec_per_step": 0.15289869923834448,
+  "wall": 1408.7034947872162,
+  "mean_normalized_productivity_regret": -0.0024370548775923067,
+  "mean_normalized_energy_cost": 0.06274518311542612,
+  "mean_normalized_carbon_emission": 0.15515321546887478,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_1/singapore_8",
+  "mean_reward": -0.0065452987351581745,
+  "num_steps": 8640,
+  "sec_per_step": 0.1523228265621044,
+  "wall": 1378.433833360672,
+  "mean_normalized_productivity_regret": -0.00010753511808340371,
+  "mean_normalized_energy_cost": 0.025918214161622977,
+  "mean_normalized_carbon_emission": 0.006485674153611432,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_2/atlanta_3",
+  "mean_reward": -0.002831448643827838,
+  "num_steps": 8640,
+  "sec_per_step": 0.28398571662880756,
+  "wall": 2561.5013818740845,
+  "mean_normalized_productivity_regret": -3.0323736360230404e-05,
+  "mean_normalized_energy_cost": 0.01111597543257477,
+  "mean_normalized_carbon_emission": 0.0029502965749166514,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_2/denver_8",
+  "mean_reward": -0.004042387502564301,
+  "num_steps": 8640,
+  "sec_per_step": 0.2840506293431476,
+  "wall": 2566.719024181366,
+  "mean_normalized_productivity_regret": -0.00026723660971970963,
+  "mean_normalized_energy_cost": 0.006266878532932407,
+  "mean_normalized_carbon_emission": 0.013143349129203402,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_2/fairbanks_2",
+  "mean_reward": -0.01160909686200916,
+  "num_steps": 8640,
+  "sec_per_step": 0.28510037853761955,
+  "wall": 2604.7095954418182,
+  "mean_normalized_productivity_regret": -0.0011198040037196588,
+  "mean_normalized_energy_cost": 0.015662066713956913,
+  "mean_normalized_carbon_emission": 0.039024005578502746,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_2/phoenix_6",
+  "mean_reward": -0.007468644199969131,
+  "num_steps": 8640,
+  "sec_per_step": 0.2851040351446028,
+  "wall": 2572.1873757839203,
+  "mean_normalized_productivity_regret": -0.0002274923097051014,
+  "mean_normalized_energy_cost": 0.029717141761043096,
+  "mean_normalized_carbon_emission": 0.006943602298320561,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_4/atlanta_5",
+  "mean_reward": -0.006332943174432528,
+  "num_steps": 8640,
+  "sec_per_step": 0.2073020905808166,
+  "wall": 1875.4573702812195,
+  "mean_normalized_productivity_regret": -4.252522095341425e-05,
+  "mean_normalized_energy_cost": 0.02558579458190572,
+  "mean_normalized_carbon_emission": 0.005951345661642483,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_4/denver_2",
+  "mean_reward": -0.004871155840994056,
+  "num_steps": 8640,
+  "sec_per_step": 0.20727709945705203,
+  "wall": 1873.9949033260345,
+  "mean_normalized_productivity_regret": -0.00022267231622178157,
+  "mean_normalized_energy_cost": 0.006901552029135187,
+  "mean_normalized_carbon_emission": 0.01678621026951111,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_2/singapore_1",
+  "mean_reward": -0.004808480332229297,
+  "num_steps": 8640,
+  "sec_per_step": 0.2835520199879452,
+  "wall": 2554.67364692688,
+  "mean_normalized_productivity_regret": -0.00013483385812047965,
+  "mean_normalized_energy_cost": 0.018999968408276453,
+  "mean_normalized_carbon_emission": 0.004637931676849879,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_4/fairbanks_4",
+  "mean_reward": -0.0012954218147544654,
+  "num_steps": 8640,
+  "sec_per_step": 0.20343151616829414,
+  "wall": 1839.5006465911865,
+  "mean_normalized_productivity_regret": -6.074561109085889e-05,
+  "mean_normalized_energy_cost": 0.002873387433914929,
+  "mean_normalized_carbon_emission": 0.0034214847942461413,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_4/phoenix_8",
+  "mean_reward": -0.001289006432687369,
+  "num_steps": 8640,
+  "sec_per_step": 0.20125971259894193,
+  "wall": 1820.3248314857483,
+  "mean_normalized_productivity_regret": -3.401533320986463e-05,
+  "mean_normalized_energy_cost": 0.003597284128775763,
+  "mean_normalized_carbon_emission": 0.0027457020374379647,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_4/singapore_3",
+  "mean_reward": -0.006956072846527924,
+  "num_steps": 8640,
+  "sec_per_step": 0.20167932220631177,
+  "wall": 1822.8673739433289,
+  "mean_normalized_productivity_regret": -0.00012245976045545813,
+  "mean_normalized_energy_cost": 0.027940639917033685,
+  "mean_normalized_carbon_emission": 0.006472345028491746,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_5/atlanta_6",
+  "mean_reward": -0.004146481320620304,
+  "num_steps": 8640,
+  "sec_per_step": 0.21663502187088685,
+  "wall": 1967.5502307415009,
+  "mean_normalized_productivity_regret": -7.966862919121006e-05,
+  "mean_normalized_energy_cost": 0.0165887115354771,
+  "mean_normalized_carbon_emission": 0.003904689170560813,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_5/denver_3",
+  "mean_reward": -0.0035528273390536083,
+  "num_steps": 8640,
+  "sec_per_step": 0.21938235538977163,
+  "wall": 1992.9761698246002,
+  "mean_normalized_productivity_regret": -0.00026431613476575396,
+  "mean_normalized_energy_cost": 0.005113282596521332,
+  "mean_normalized_carbon_emission": 0.011857905691775798,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_5/fairbanks_5",
+  "mean_reward": -0.0014401952005733342,
+  "num_steps": 8640,
+  "sec_per_step": 0.2166543336654151,
+  "wall": 1969.2537033557892,
+  "mean_normalized_productivity_regret": -1.3369868345200383e-05,
+  "mean_normalized_energy_cost": 0.005460541077310402,
+  "mean_normalized_carbon_emission": 0.0017003253302660865,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_5/phoenix_1",
+  "mean_reward": -0.0020511429328901494,
+  "num_steps": 8640,
+  "sec_per_step": 0.21898651782561232,
+  "wall": 1990.0110404491425,
+  "mean_normalized_productivity_regret": -0.00011246380755505872,
+  "mean_normalized_energy_cost": 0.003821824994749342,
+  "mean_normalized_carbon_emission": 0.0060964982601237555,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_7/atlanta_8",
+  "mean_reward": -0.0062575812562415565,
+  "num_steps": 8640,
+  "sec_per_step": 0.10254671123844605,
+  "wall": 944.0489106178284,
+  "mean_normalized_productivity_regret": -0.0002788446908471666,
+  "mean_normalized_energy_cost": 0.008965852141598049,
+  "mean_normalized_carbon_emission": 0.021485520036574397,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_5/singapore_4",
+  "mean_reward": -0.00548487983762795,
+  "num_steps": 8640,
+  "sec_per_step": 0.22010712482863,
+  "wall": 1998.933130979538,
+  "mean_normalized_productivity_regret": -0.0001484119716469914,
+  "mean_normalized_energy_cost": 0.021875015110674457,
+  "mean_normalized_carbon_emission": 0.00510414815217412,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_7/denver_5",
+  "mean_reward": -0.0043646189263899645,
+  "num_steps": 8640,
+  "sec_per_step": 0.10347927640433664,
+  "wall": 951.508885383606,
+  "mean_normalized_productivity_regret": -4.5166812181102395e-05,
+  "mean_normalized_energy_cost": 0.0171226264632275,
+  "mean_normalized_carbon_emission": 0.0045649677394361855,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_7/fairbanks_7",
+  "mean_reward": -0.007941444747801276,
+  "num_steps": 8640,
+  "sec_per_step": 0.1042854319843981,
+  "wall": 959.4334166049957,
+  "mean_normalized_productivity_regret": -0.0002410737830354491,
+  "mean_normalized_energy_cost": 0.010393699367652214,
+  "mean_normalized_carbon_emission": 0.028590302979740013,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_7/phoenix_3",
+  "mean_reward": -0.0054959711858302285,
+  "num_steps": 8640,
+  "sec_per_step": 0.10431001793455194,
+  "wall": 959.557243347168,
+  "mean_normalized_productivity_regret": -3.0083735924932196e-05,
+  "mean_normalized_energy_cost": 0.022098512096398078,
+  "mean_normalized_carbon_emission": 0.005291092623243175,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_7/singapore_6",
+  "mean_reward": -0.005602563798156795,
+  "num_steps": 8640,
+  "sec_per_step": 0.10323536688530886,
+  "wall": 949.3129060268402,
+  "mean_normalized_productivity_regret": -7.537757943536835e-05,
+  "mean_normalized_energy_cost": 0.022489626640312375,
+  "mean_normalized_carbon_emission": 0.005297059635601424,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_8/atlanta_1",
+  "mean_reward": -0.004588299931122122,
+  "num_steps": 8640,
+  "sec_per_step": 0.09503552047190843,
+  "wall": 870.6656894683838,
+  "mean_normalized_productivity_regret": -0.000312970742162622,
+  "mean_normalized_energy_cost": 0.006820171803913884,
+  "mean_normalized_carbon_emission": 0.01518241562565958,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_8/denver_6",
+  "mean_reward": -0.0032353979830085046,
+  "num_steps": 8640,
+  "sec_per_step": 0.09518442761015009,
+  "wall": 871.4194781780243,
+  "mean_normalized_productivity_regret": -4.0994065209714955e-05,
+  "mean_normalized_energy_cost": 0.012589487677863576,
+  "mean_normalized_carbon_emission": 0.0034645200420071218,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_8/fairbanks_8",
+  "mean_reward": -0.02322935340632992,
+  "num_steps": 8640,
+  "sec_per_step": 0.08807527599511324,
+  "wall": 821.2671296596527,
+  "mean_normalized_productivity_regret": -0.0013703234606124918,
+  "mean_normalized_energy_cost": 0.030428292090754507,
+  "mean_normalized_carbon_emission": 0.0816075047501154,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_8/phoenix_4",
+  "mean_reward": -0.010046694355324612,
+  "num_steps": 8640,
+  "sec_per_step": 0.07335906039785456,
+  "wall": 673.7915003299713,
+  "mean_normalized_productivity_regret": -0.00030971223424398046,
+  "mean_normalized_energy_cost": 0.03993434608185192,
+  "mean_normalized_carbon_emission": 0.009369988995712113,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "building_train_8/singapore_7",
+  "mean_reward": -0.0054929210582947184,
+  "num_steps": 8640,
+  "sec_per_step": 0.07371766981151369,
+  "wall": 676.2335782051086,
+  "mean_normalized_productivity_regret": -0.00016290803901279,
+  "mean_normalized_energy_cost": 0.021760318093023274,
+  "mean_normalized_carbon_emission": 0.005215563102353826,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ }
+]

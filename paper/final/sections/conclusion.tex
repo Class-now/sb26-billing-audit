@@ -1,0 +1,7 @@
+\section{Limitations and conclusion}
+
+We followed the loss of the strongest analytical controllers down to individual billing terms and through a simulator fix. The largest improvement we found on the original simulator was a billing artefact; the fix removed it exactly where the decomposition said it lived; and the diagnostics located the remaining loss near physical and action-space limits. Our tank-free controller improved on hs340 by 2.2\% on the development set, was better than deepfine in 29 of 30 cells of the stress set that we used for selection, and on a hold-out set scored once it was 4.2\% better than deepfine and 3.0\% better than hs340.
+
+\paragraph{Limitations.} Most diagnostics use one simulated week of a few scenarios before a 30-scenario confirmation; the public score covers a subset of the hidden scenarios; zone occupancy is not observed and the comfort analysis infers it from schedules. The stress and hold-out buildings come from the same generator as the training buildings, and the hold-out weathers are stations of the training and stress sets shifted in season and temperature. Final ranking will be on hidden weather we have not seen.
+
+\paragraph{Outlook.} Since half of the cold-climate gas heats mandatory outside air at the discharge cap, the remaining lever is to reduce heat demand over a horizon---when and how much outside air and start-up heat the building takes---rather than to improve the one-step inversion.
