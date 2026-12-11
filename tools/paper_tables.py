@@ -195,7 +195,8 @@ def table4():
            f'srr-s255 is better than deepfine in {s["cb"]} of {s["n"]} scenarios ($p={fmt_p(s["cp"])}$) and in {s["bb"]} of {s["nb"]} buildings ($p={fmt_p(s["bp"])}$); per-building differences range from ${s["bmax"]:.1f}$\\% to ${s["bmin"]:.1f}$\\%.')
     if 'holdout-hs340' in runs:
         sh = paired_stats(runs['holdout-srr-s255'], runs['holdout-hs340'])
-        cap += f' Against hs340: {sh["cb"]} of {sh["n"]} scenarios, {sh["bb"]} of {sh["nb"]} buildings, ${sh["all"]:+.1f}$\\% overall.'
+        cap += (f' Against hs340, srr-s255 is better in {sh["cb"]} scenarios, worse in {sh["cw"]} and identical in {sh["n"] - sh["cb"] - sh["cw"]} '
+                f'(sign test $p={fmt_p(sh["cp"])}$), better in {sh["bb"]} of {sh["nb"]} buildings and ${sh["all"]:+.1f}$\\% overall.')
     cap += '}'
     lines = [r'\begin{table}[t]', r'\centering', cap, r'\label{tab:holdout}', r'\small', r'\setlength{\tabcolsep}{4pt}',
              r'\resizebox{\linewidth}{!}{\begin{tabular}{l' + 'r' * (len(wx) + 1) + '}', r'\toprule',
