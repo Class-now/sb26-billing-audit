@@ -54,7 +54,7 @@ def fig1():
     ax.set_ylabel('Steps')
     ax.legend(fontsize=6, loc='upper left', frameon=False)
     fig.tight_layout()
-    fig.savefig(out / 'fig_release_return.pdf')
+    fig.savefig(out / 'fig_release_return.pdf', metadata={'CreationDate': None})
     fig.savefig(out / 'fig_release_return.png', dpi=200)
     return np.median(a), ga, np.median(b), gb
 
@@ -86,7 +86,7 @@ def fig2():
     ax.set_yticks(range(len(blds)), [bl.replace('stress_', '').upper() for bl in blds], fontsize=6)
     fig.colorbar(im, ax=ax, label='srr-s255 vs deepfine (%)', shrink=0.9)
     fig.tight_layout()
-    fig.savefig(out / 'fig_stress_heatmap.pdf')
+    fig.savefig(out / 'fig_stress_heatmap.pdf', metadata={'CreationDate': None})
     fig.savefig(out / 'fig_stress_heatmap.png', dpi=200)
     return m
 
