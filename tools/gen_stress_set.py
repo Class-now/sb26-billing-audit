@@ -1,6 +1,6 @@
 """Policy 11-20 2-C: a stress set for the hidden test — 6 new buildings x 5 harsh weathers = 30 scenarios.
 
-Buildings: each training building with seed +100 and its floor plan / AHU / material numbers moved
+Buildings: each training building with its original seed + 100 + i (i = 0,...,5) and its floor plan / AHU / material numbers moved
 by a fixed +-12% pattern (so the floor plan, zones and AHU grouping differ from training).
 Weathers: minneapolis_2, minneapolis_6 (station not in training), fairbanks_1 -8 K, phoenix_5 +4 K,
 singapore_3 +2 K (shifted copies of the shipped CSVs, dew point moved with the air).

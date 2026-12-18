@@ -29,16 +29,33 @@ out.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({'font.size': 8, 'pdf.fonttype': 42})
 
 
-def release_stats(name):
-    path = DATA / 'logs' / f'hws2k-{name}.npz'
-    if not path.exists():
-        data = json.loads((DATA / 'results/discharge.json').read_text())[name]
-        return np.asarray(data['return_K']), data['mean_gas_kW']
-    d = np.load(path)
-    r = d['rows']
+def discharge_summary(path):
+    with np.load(path) as d:
+        r = d['rows']
+        steps = len(d['regret'])
+    # Older logs sampled both reward requests per step. Only collapse verified
+    # pairs: identical readings at consecutive real steps must remain separate.
+    if len(r) == 2 * steps and np.array_equal(r[::2], r[1::2], equal_nan=True):
+        r = r[::2]
+    if len(r) != steps or steps != 2016:
+        raise ValueError(f'{path}: expected one sample per step for one week')
     rel = r[:, 9] <= 0.5
     act = rel & (r[:, 4] > 1e-6)
-    return r[act, 2], r[rel, 6].mean() / 1e3
+    return dict(steps=steps, discharge_steps=int(rel.sum()),
+                return_K=r[act, 2].tolist(), mean_gas_kW=float(r[rel, 6].mean() / 1e3))
+
+
+def release_stats(name):
+    path = DATA / 'logs' / f'hws2k-{name}.npz'
+    if path.exists():
+        data = discharge_summary(path)
+    else:
+        data = json.loads((DATA / 'results/discharge.json').read_text())[name]
+    temps = np.asarray(data['return_K'])
+    if not (0 < len(temps) <= data['discharge_steps'] <= data['steps'] == 2016):
+        raise ValueError(f'{name}: inconsistent discharge counts')
+    print(f"{name}: {len(temps)} with flow / {data['discharge_steps']} discharge / {data['steps']} steps")
+    return temps, data['mean_gas_kW']
 
 
 def fig1():
@@ -46,7 +63,7 @@ def fig1():
     b, gb = release_stats('FloodReleaseHotStoragePolicy')
     fig, ax = plt.subplots(figsize=(3.3, 2.0))
     bins = np.arange(min(a.min(), b.min()) // 2 * 2, max(a.max(), b.max()) + 2, 2)
-    ax.hist(a, bins=bins, alpha=0.6, label=f'hs340 (median {np.median(a):.0f} K, gas {ga:.0f} kW)')
+    ax.hist(a, bins=bins, alpha=0.6, label=f'hs340 (median {np.median(a):.0f} K, gas {ga:.1f} kW)')
     ax.hist(b, bins=bins, alpha=0.6, label=f'flood (median {np.median(b):.0f} K, gas {gb:.1f} kW)')
     ax.axvline(310, color='k', ls='--', lw=0.8)
     ax.text(309, ax.get_ylim()[1] * 0.63, 'setpoint 310 K', ha='right', fontsize=7)

@@ -68,8 +68,17 @@ def main():
     rows = []
     orig = env.get_reward_info_and_response
 
+    # The environment and SimulationTracker both request the same reward.
+    # Always serve both calls, but sample the plant once per simulation time.
+    last_timestamp = None
+
     def spy():
+        nonlocal last_timestamp
         info, resp = orig()
+        timestamp = env.current_simulation_timestamp
+        if timestamp == last_timestamp:
+            return info, resp
+        last_timestamp = timestamp
         bo = info.boiler_reward_infos
         gas = sum(bo[k].natural_gas_heating_energy_rate for k in bo)
         pump = sum(bo[k].pump_electrical_energy_rate for k in bo)
@@ -89,6 +98,8 @@ def main():
     env.get_reward_info_and_response = spy
     summ = ev.run_policy(env, tracker, policy, a.steps)
     rc = tracker.reward_components
+    if len(rows) != len(rc):
+        raise ValueError(f"Recorded {len(rows)} hot-water samples for {len(rc)} steps")
     arr = np.asarray(rows, dtype=float)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(a.out, rows=arr,

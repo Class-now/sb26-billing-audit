@@ -23,11 +23,77 @@ on a selection (stress) set and on a hold-out set that was scored once.
 
 1. Clone the official starter kit (https://github.com/smart-buildings-2026/starter-kit) and copy this
    repository's `policies/` and `tools/` into it. The competition data are not redistributed here.
-2. Scenario sets: `python tools/gen_stress_set.py` and `python tools/gen_holdout_set.py` rebuild both sets
-   with the shipped building generator (seeds and perturbations are written in the scripts and in
-   Appendix A of the paper). The simulator is deterministic given the scenario files.
-3. Evaluation: `python tools/kaggle_eval.py --policy-file policies/penguin_hs_var.py --class SmoothRefinedRecoveryPolicy --kwargs '{"parameters": {"standby_minimum": 255.0, "standby_maximum": 315.0}}' --name srr-s255 --push`
-   (add `--dataset` for the stress or hold-out set; see the script's help).
+2. Generate the stress and hold-out scenarios from the starter kit root with its Python environment
+   active and `SB_ROOT` unset. Each set pairs six buildings with five weather presets (Appendix A).
+
+   ```bash
+   python tools/gen_stress_set.py
+   python tools/gen_holdout_set.py
+   ```
+
+3. Package the extra data and build one srr-s255 notebook per set. Run these commands from the same
+   directory. They write local files only. Each packer puts the scenarios, weather CSVs and
+   `sbstress.marker` under `kaggle/datasets/` in a separate directory for each set.
+
+   ```bash
+   python tools/pack_stress_set.py
+   python tools/gen_holdout_set.py --pack
+   ```
+
+   `--dataset` attaches the extra files. Without `--scenarios` the runner also scores the
+   development scenarios bundled with the competition data. Pass exactly 30 keys per notebook.
+   The trailing slashes in the hold-out keys match the archived `key` values.
+
+   **Stress (selection), 7 days**
+
+   ```bash
+   python tools/kaggle_eval.py \
+     --policy-file policies/penguin_hs_var.py --class SmoothRefinedRecoveryPolicy \
+     --kwargs '{"parameters": {"standby_minimum": 255.0, "standby_maximum": 315.0}}' \
+     --name stress-srr-s255 --dataset shotarotakakura/sb-stress-set --steps 2016 \
+     --scenarios \
+       stress_b1/stress_fairbanks_m8_1 stress_b1/stress_minneapolis_2 stress_b1/stress_minneapolis_6 \
+       stress_b1/stress_phoenix_p4_5 stress_b1/stress_singapore_p2_3 \
+       stress_b2/stress_fairbanks_m8_1 stress_b2/stress_minneapolis_2 stress_b2/stress_minneapolis_6 \
+       stress_b2/stress_phoenix_p4_5 stress_b2/stress_singapore_p2_3 \
+       stress_b3/stress_fairbanks_m8_1 stress_b3/stress_minneapolis_2 stress_b3/stress_minneapolis_6 \
+       stress_b3/stress_phoenix_p4_5 stress_b3/stress_singapore_p2_3 \
+       stress_b4/stress_fairbanks_m8_1 stress_b4/stress_minneapolis_2 stress_b4/stress_minneapolis_6 \
+       stress_b4/stress_phoenix_p4_5 stress_b4/stress_singapore_p2_3 \
+       stress_b5/stress_fairbanks_m8_1 stress_b5/stress_minneapolis_2 stress_b5/stress_minneapolis_6 \
+       stress_b5/stress_phoenix_p4_5 stress_b5/stress_singapore_p2_3 \
+       stress_b6/stress_fairbanks_m8_1 stress_b6/stress_minneapolis_2 stress_b6/stress_minneapolis_6 \
+       stress_b6/stress_phoenix_p4_5 stress_b6/stress_singapore_p2_3
+   ```
+
+   **Hold-out, 30 days**
+
+   ```bash
+   python tools/kaggle_eval.py \
+     --policy-file policies/penguin_hs_var.py --class SmoothRefinedRecoveryPolicy \
+     --kwargs '{"parameters": {"standby_minimum": 255.0, "standby_maximum": 315.0}}' \
+     --name holdout-srr-s255 --dataset shotarotakakura/sb-holdout-set --steps 8640 \
+     --scenarios \
+       holdout_b1/holdout_atlanta_p3_5/ holdout_b1/holdout_denver_m5_3/ holdout_b1/holdout_fairbanks_m4_2/ \
+       holdout_b1/holdout_minneapolis_8/ holdout_b1/holdout_singapore_p1_6/ \
+       holdout_b2/holdout_atlanta_p3_5/ holdout_b2/holdout_denver_m5_3/ holdout_b2/holdout_fairbanks_m4_2/ \
+       holdout_b2/holdout_minneapolis_8/ holdout_b2/holdout_singapore_p1_6/ \
+       holdout_b3/holdout_atlanta_p3_5/ holdout_b3/holdout_denver_m5_3/ holdout_b3/holdout_fairbanks_m4_2/ \
+       holdout_b3/holdout_minneapolis_8/ holdout_b3/holdout_singapore_p1_6/ \
+       holdout_b4/holdout_atlanta_p3_5/ holdout_b4/holdout_denver_m5_3/ holdout_b4/holdout_fairbanks_m4_2/ \
+       holdout_b4/holdout_minneapolis_8/ holdout_b4/holdout_singapore_p1_6/ \
+       holdout_b5/holdout_atlanta_p3_5/ holdout_b5/holdout_denver_m5_3/ holdout_b5/holdout_fairbanks_m4_2/ \
+       holdout_b5/holdout_minneapolis_8/ holdout_b5/holdout_singapore_p1_6/ \
+       holdout_b6/holdout_atlanta_p3_5/ holdout_b6/holdout_denver_m5_3/ holdout_b6/holdout_fairbanks_m4_2/ \
+       holdout_b6/holdout_minneapolis_8/ holdout_b6/holdout_singapore_p1_6/
+   ```
+
+   The notebooks and kernel metadata are in `kaggle/eval/<name>/`. For a Kaggle run under your
+   own account, replace `shotarotakakura` in both `dataset-metadata.json` files and create
+   private datasets from `sb-stress-set` and `sb-holdout-set`, preserving their directory trees.
+   Use your username in both `--dataset` arguments when building the notebooks and in each
+   generated `kernel-metadata.json` before running them on Kaggle. Each run writes `eval_results.json`.
+
 4. From the repository root, the three commands below reproduce the numerical tables and figures. Table 5 lists the settings directly in the LaTeX source.
 
        python tools/paper_tables.py

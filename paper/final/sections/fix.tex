@@ -5,7 +5,7 @@ On 16 November the organisers' starter kit replaced the tank model by an energy 
 
 \input{../tables/tab_v2_audit}
 
-The largest score increases for the tank variants occurred in Fairbanks (bank15 $\times4.15$, band348 $\times3.09$, hs340 $\times1.64$). Their scores in the two cooling climates rose by at most 5\%. The 30-scenario scores of deepfine and srr-s255 each changed by 0.00001.
+The largest score increases for the tank variants occurred in Fairbanks (bank15 $\times4.15$, band348 $\times3.09$, hs340 $\times1.64$). Across the two cooling climates, the largest increase was 5.4\% for bank15 in Phoenix. For both deepfine and srr-s255, the 30-scenario mean loss fell by less than 0.00001.
 
 \paragraph{Separating the corrections.} Table~\ref{tab:v2-audit} includes both changes. We also replayed bank15 and hs340 locally on all 30 development scenarios with only the official tank correction (starter kit \texttt{1a2ec6b}), retaining floor-area return-air mixing. Mean loss rose from 0.00418 to 0.007287 for bank15 and from 0.00549 to 0.006914 for hs340. The ranking had already reversed. Bank15 won none of the 30 paired comparisons. Adding airflow mixing (\texttt{1fb7560}) changed the gap from 0.000373 to 0.000379. This sequence isolates the effect of correcting the tank under the old mixing rule. We did not test airflow mixing with the original tank.
 
