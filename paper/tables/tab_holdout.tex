@@ -1,17 +1,18 @@
 \begin{table}[t]
 \centering
-\caption{Hold-out set, built after every selection and scored once per policy: 6 new buildings (seeds 300--305, a different $\pm$10\% perturbation) $\times$ 5 weathers not used for training or stress testing, full 30-day episodes. Mean $|$reward$|$ by weather and overall (lower is better); brackets: relative difference to deepfine. srr-s255 is better than deepfine in 26 of 30 scenarios ($p=5.9\times10^{-5}$) and in 6 of 6 buildings ($p=0.031$); per-building differences range from $-3.2$\% to $-6.0$\%. Against hs340, srr-s255 is better in 14 scenarios, worse in 4 and identical in 12 (sign test $p=0.031$), better in 6 of 6 buildings and $-3.0$\% overall.}
+\caption{Hold-out set, built after every selection and scored once per policy: 6 new buildings (seeds 300--305, a different $\pm$10\% perturbation) $\times$ 5 weathers not used for training or stress testing, full 30-day episodes. Mean $|$reward$|$ by weather and overall (lower is better). srr-s255 is better than deepfine in 26 of 30 scenarios ($p=5.9\times10^{-5}$) and in 6 of 6 buildings ($p=0.031$); per-building differences range from $-3.2$\% to $-6.0$\%. Against hs340, srr-s255 is better in 14 scenarios, worse in 4 and identical in 12 (sign test $p=0.031$), better in 6 of 6 buildings and $-3.0$\% overall. The last column gives the ratio of mean loss to pid\_water. Every scenario is listed in Table~\ref{tab:holdout-cells}.}
 \label{tab:holdout}
 \small
 \setlength{\tabcolsep}{4pt}
-\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrr}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrr}
 \toprule
-Policy & Atlanta $+3$\,K & Denver $-5$\,K & Fairbanks $-4$\,K & Minneapolis Oct. & Singapore $+1$\,K & All \\
+Policy & Atlanta $+3$\,K & Denver $-5$\,K & Fairbanks $-4$\,K & Minn. Oct. & Singapore $+1$\,K & All & $\div$\,pid\_water \\
 \midrule
-srr-s255 (ours) & 0.00676 ($\pm$0\%) & 0.00520 (-3\%) & 0.01953 (-6\%) & 0.00713 (-7\%) & 0.00592 (-1\%) & 0.00891 (-4\%) \\
-srr (base) & 0.00676 ($\pm$0\%) & 0.00520 (-3\%) & 0.02007 (-3\%) & 0.00715 (-7\%) & 0.00592 (-1\%) & 0.00902 (-3\%) \\
-hs340 & 0.00676 ($\pm$0\%) & 0.00520 (-3\%) & 0.02087 (+1\%) & 0.00716 (-7\%) & 0.00592 (-1\%) & 0.00918 (-1\%) \\
-deepfine & 0.00675 & 0.00537 & 0.02071 & 0.00767 & 0.00601 & 0.00930 \\
+srr-s255 & 0.00676 & 0.00520 & 0.01953 & 0.00713 & 0.00592 & 0.00891 & 0.141 \\
+srr (base) & 0.00676 & 0.00520 & 0.02007 & 0.00715 & 0.00592 & 0.00902 & 0.143 \\
+hs340 & 0.00676 & 0.00520 & 0.02087 & 0.00716 & 0.00592 & 0.00918 & 0.145 \\
+deepfine & 0.00675 & 0.00537 & 0.02071 & 0.00767 & 0.00601 & 0.00930 & 0.147 \\
+pid\_water (starter) & 0.05291 & 0.04583 & 0.12351 & 0.04907 & 0.04491 & 0.06325 & 1.000 \\
 \bottomrule
 \end{tabular}}
 \end{table}

@@ -1,4 +1,4 @@
-"""Final-paper figures and Table 3 (rejected interventions), 2026-11-27.
+"""Final-paper figures and Table 2 (rejected interventions), 2026-11-27.
 
 Fig. 1 (fig_release_return.pdf): original simulator, fairbanks_1, first week. Distribution of the return-water
 temperature on release steps with flow, hs340 vs flood (logs/hws2k-*.npz written by tools/measure_hws.py;
@@ -6,7 +6,7 @@ columns as in tools/compare_hws.py: 2 return K, 4 flow, 6 gas W, 9 charge flag).
 flood lifts the return above the 310 K setpoint so release-step gas drops from 79 to 2.3 kW.
 Fig. 2 (fig_stress_heatmap.pdf): stress set (6 unseen buildings x 5 harsh weathers), relative difference
 srr-s255 vs deepfine in % (negative = srr-s255 better), from results/kaggle-v2/stress-*/eval_results.json.
-Table 3 (tab_rejected.tex): interventions on the fixed simulator that failed, one-week rewards copied from
+Table 2 (tab_rejected.tex): interventions on the fixed simulator that failed, one-week rewards copied from
 paper/notes-1a-heatsplit-2026-11-19.md (1-B) and the 30-scenario standby-band runs (results/kaggle-v2).
 
 usage: python tools/paper_figures.py [out_dir]   (default paper/figures; table goes to paper/tables)
@@ -24,13 +24,17 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.environ.get('SB_DATA') or ROOT)  # checkout holding the git-ignored results/ and logs/
 NEW = DATA / 'results/kaggle-v2'
-out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'paper/figures'
+out = Path(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] != '--table-only' else ROOT / 'paper/figures'
 out.mkdir(parents=True, exist_ok=True)
 plt.rcParams.update({'font.size': 8, 'pdf.fonttype': 42})
 
 
 def release_stats(name):
-    d = np.load(DATA / 'logs' / f'hws2k-{name}.npz')
+    path = DATA / 'logs' / f'hws2k-{name}.npz'
+    if not path.exists():
+        data = json.loads((DATA / 'results/discharge.json').read_text())[name]
+        return np.asarray(data['return_K']), data['mean_gas_kW']
+    d = np.load(path)
     r = d['rows']
     rel = r[:, 9] <= 0.5
     act = rel & (r[:, 4] > 1e-6)
@@ -45,7 +49,7 @@ def fig1():
     ax.hist(a, bins=bins, alpha=0.6, label=f'hs340 (median {np.median(a):.0f} K, gas {ga:.0f} kW)')
     ax.hist(b, bins=bins, alpha=0.6, label=f'flood (median {np.median(b):.0f} K, gas {gb:.1f} kW)')
     ax.axvline(310, color='k', ls='--', lw=0.8)
-    ax.text(310.5, ax.get_ylim()[1] * 0.9, 'setpoint 310 K', fontsize=7)
+    ax.text(309, ax.get_ylim()[1] * 0.63, 'setpoint 310 K', ha='right', fontsize=7)
     ax.set_xlabel('Return-water temperature on discharge steps (K)')
     ax.set_ylabel('Steps')
     ax.legend(fontsize=6, loc='upper left', frameon=False)
@@ -66,8 +70,8 @@ def fig2():
     assert len(keys) == 30, len(keys)
     blds = sorted({k.split('/')[0] for k in keys})
     wx = sorted({k.split('/')[1] for k in keys})
-    pretty = {'stress_fairbanks_m8_1': 'Fairbanks −8 K', 'stress_minneapolis_2': 'Minneapolis 2',
-              'stress_minneapolis_6': 'Minneapolis 6', 'stress_phoenix_p4_5': 'Phoenix +4 K',
+    pretty = {'stress_fairbanks_m8_1': 'Fairbanks −8 K', 'stress_minneapolis_2': 'Minn. Feb.',
+              'stress_minneapolis_6': 'Minn. Aug.', 'stress_phoenix_p4_5': 'Phoenix +4 K',
               'stress_singapore_p2_3': 'Singapore +2 K'}
     m = np.array([[(a[f'{bl}/{w}'] / b[f'{bl}/{w}'] - 1) * 100 for w in wx] for bl in blds])
     lim = max(1.0, np.abs(m).max())
@@ -76,7 +80,7 @@ def fig2():
     for i in range(m.shape[0]):
         for j in range(m.shape[1]):
             v = m[i, j]
-            ax.text(j, i, '0' if abs(v) < 0.5 else f'{v:+.0f}', ha='center', va='center', fontsize=6,
+            ax.text(j, i, f'{v:+.2f}' if abs(v) < 1 else f'{v:+.1f}', ha='center', va='center', fontsize=5.6,
                     color='w' if abs(v) > lim * 0.6 else 'k')
     ax.set_xticks(range(len(wx)), [pretty.get(w, w) for w in wx], rotation=30, ha='right', fontsize=6)
     ax.set_yticks(range(len(blds)), [bl.replace('stress_', '').upper() for bl in blds], fontsize=6)
@@ -111,14 +115,14 @@ def table3():
         ('Pre-conditioning 1.0$\\to$0.25 h', -0.040504, -0.014768, -0.003299, -0.000802, 'worse'),
     ]
     L = [r'\begin{table}[t]', r'\centering',
-         r'\caption{Interventions that failed on the fixed simulator. Top: one-week rewards (higher is better) on four scenarios, base hs340. Bottom: 30-scenario mean $|$reward$|$ (lower is better) for the standby band of the final controller and its unchanged base. Every lever the loss decomposition pointed to is already used by the base.}',
+         r'\caption{Interventions on the corrected simulator. Both panels report mean $|$reward$|$ (lower is better). Top, one week in four scenarios with hs340 as the base. Bottom, standby bands over all 30 development scenarios of 30 days each.}',
          r'\label{tab:rejected}', r'\small', r'\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrl}', r'\toprule',
          r'Intervention & Fairbanks 1 & Fairbanks 8 & Denver 2 & Atlanta 2 & Note \\', r'\midrule']
     for n, *v, note in rows:
-        L.append(f'{n} & ' + ' & '.join(f'{x:.5f}' for x in v) + f' & {note} \\\\')
+        L.append(f'{n} & ' + ' & '.join(f'{abs(x):.5f}' for x in v) + f' & {note} \\\\')
     L.append(r'\midrule')
     for label, v in srr.items():
-        L.append(f'{label} & \\multicolumn{{4}}{{c}}{{{v:.5f}}} & {(v / base - 1) * 100:+.1f}\\% vs final \\\\')
+        L.append(f'{label} & \\multicolumn{{4}}{{c}}{{{v:.5f}}} & {(v / base - 1) * 100:+.2f}\\% vs final \\\\')
     L.append(f'srr-s255, standby 255--315 K (final) & \\multicolumn{{4}}{{c}}{{{base:.5f}}} & \\\\')
     for run, v in band.items():
         L.append(f'Standby {run[-3:]}--315 K & \\multicolumn{{4}}{{c}}{{{v:.5f}}} & identical to final \\\\')
@@ -128,6 +132,8 @@ def table3():
     return p.read_text(encoding='utf-8')
 
 
-print('fig1 hs340 median %.1f K gas %.1f kW | flood median %.1f K gas %.1f kW' % fig1())
-print('fig2 diff %% min %.1f max %.1f' % (lambda m: (m.min(), m.max()))(fig2()))
-print(table3())
+if __name__ == '__main__':
+    if '--table-only' not in sys.argv:
+        print('fig1 hs340 median %.1f K gas %.1f kW | flood median %.1f K gas %.1f kW' % fig1())
+        print('fig2 diff %% min %.1f max %.1f' % (lambda m: (m.min(), m.max()))(fig2()))
+    print(table3())

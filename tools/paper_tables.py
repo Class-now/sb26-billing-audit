@@ -2,7 +2,7 @@
 
 Table 1 (tab_v2_audit.tex): each policy on the original and the fixed (v2) simulator, overall
 score, new/old ratio per climate, and confirmed Round 2 public scores when available.
-Table 2 (tab_stress.tex): stress set (6 unseen buildings x 5 harsh weathers, 1 week each),
+Table 3 (tab_stress.tex): stress set (6 unseen buildings x 5 harsh weathers, 1 week each),
 srr-s255 score per cell and its relative difference to deepfine, plus hs340 by weather, the range
 of the per-building differences and sign tests over cells and over buildings.
 Table 4 (tab_holdout.tex): hold-out set (tools/gen_holdout_set.py, 6 new buildings x 5 weathers, 30 days),
@@ -28,7 +28,7 @@ POLICIES = [  # (run dir, label in the paper; same names as the text)
     ('pg-band348', 'band348 (tank)'),
     ('pg-hs340', 'hs340 (tank)'),
     ('pg-srr', 'srr (tank-free base)'),
-    ('pg-srr-s255', 'srr-s255 (tank-free, ours)'),
+    ('pg-srr-s255', 'srr-s255 (tank-free)'),
     ('deepfine', 'deepfine (tank-free)'),
     ('pidwater', 'pid\\_water (starter)'),
 ]
@@ -36,8 +36,14 @@ POLICIES = [  # (run dir, label in the paper; same names as the text)
 ROUND_TWO_PUBLIC = {'pg-srr-s255': 0.00970, 'pg-hs340': 0.01000}
 
 
+def where(root, run):
+    # a run committed in this checkout wins over the git-ignored copy in SB_DATA
+    local = ROOT / root.relative_to(DATA) / run / 'eval_results.json'
+    return local if local.exists() else root / run / 'eval_results.json'
+
+
 def load(root, run):
-    r = json.load(open(root / run / 'eval_results.json'))
+    r = json.load(open(where(root, run)))
     return {x['key']: abs(x['mean_reward']) for x in r if 'mean_reward' in x}
 
 
@@ -81,7 +87,7 @@ def table1():
     lines = [
         r'\begin{table}[t]',
         r'\centering',
-        r'\caption{Mean $|$reward$|$ over the 30 development scenarios on the original and fixed simulator, with new/old ratios by climate (same policies, same scenarios). The tank-billing gains disappear mainly in Fairbanks. srr is our final controller before the standby change (Section~\ref{sec:final}). Round~2 public scores refer to completed Kaggle resubmissions after the leaderboard reset; a dash indicates no confirmed score. Lower is better.}',
+        r'\caption{Mean $|$reward$|$ over the 30 development scenarios on the original and fixed simulator, with new/old ratios by climate (same policies, same scenarios). The tank-billing gains disappear mainly in Fairbanks. srr is the public base of srr-s255 (Section~\ref{sec:final}). Round~2 public scores refer to completed Kaggle resubmissions after the leaderboard reset; a dash indicates no confirmed score. Lower is better.}',
         r'\label{tab:v2-audit}',
         r'\small',
         r'\resizebox{\linewidth}{!}{\begin{tabular}{lrrr' + 'r' * len(CL) + 'r}',
@@ -108,13 +114,15 @@ def table1():
     return '\n'.join(lines)
 
 
-def pct(d):
-    return '$\\pm$0' if abs(d) < 0.5 else f'{d:+.0f}'
+def maybe(run):
+    return load(NEW, run) if where(NEW, run).exists() else None
 
 
 def table2():
     a, b = load(NEW, 'stress-srr-s255'), load(NEW, 'stress-deepfine')
-    h = load(NEW, 'stress-hs340') if (NEW / 'stress-hs340' / 'eval_results.json').exists() else None
+    h = maybe('stress-hs340')
+    pw = maybe('stress-pidwater')
+    assert pw and set(pw) == set(a) and len(a) == 30
     keys = sorted(set(a) & set(b))
     assert len(keys) == 30, len(keys)
     if h is not None:
@@ -123,23 +131,27 @@ def table2():
     wx = sorted({k.split('/')[1] for k in keys})
     pretty = {  # tools/gen_stress_set.py: weather of the named scenario, m8 = shifted 8 K colder, p4/p2 = 4/2 K hotter
         'stress_fairbanks_m8_1': r'Fairbanks $-8$\,K',
-        'stress_minneapolis_2': 'Minneapolis 2',
-        'stress_minneapolis_6': 'Minneapolis 6',
+        'stress_minneapolis_2': 'Minn. Feb.',
+        'stress_minneapolis_6': 'Minn. Aug.',
         'stress_phoenix_p4_5': r'Phoenix $+4$\,K',
         'stress_singapore_p2_3': r'Singapore $+2$\,K',
     }
     wname = {w: pretty.get(w, w.replace('stress_', '').replace('_', ' ')) for w in wx}
     s = paired_stats(a, b)
     cap = (r'\caption{Stress (selection) set: 6 unseen buildings (dimensions and materials perturbed by up to $\pm$12\%, new seeds) $\times$ 5 harsh one-week weathers. '
-           r'Each cell: srr-s255 mean $|$reward$|$ and, in brackets, its relative difference to deepfine (negative = srr-s255 better). '
+           r'Rows B1--B6 give mean $|$reward$|$ for srr-s255. Figure~\ref{fig:stress} shows differences from deepfine. '
            f'srr-s255 is better in {s["cb"]} of {s["n"]} cells (two-sided sign test $p={fmt_p(s["cp"])}$, treating cells as independent) '
            f'and in {s["bb"]} of {s["nb"]} buildings ($p={fmt_p(s["bp"])}$, the smallest value six buildings allow); the per-building difference ranges from ${s["bmax"]:.1f}$\\% to ${s["bmin"]:.1f}$\\%. '
            r'The B3--Singapore score is 0.14\% higher before rounding.')
     if h is not None:
         sh = paired_stats(a, h)
-        cap += (f' The bottom row scores hs340 on the same cells (difference to deepfine); against hs340, srr-s255 is better in {sh["cb"]} cells, worse in {sh["cw"]} and identical in {sh["n"] - sh["cb"] - sh["cw"]} '
+        cap += (f' Against hs340, srr-s255 is better in {sh["cb"]} cells, worse in {sh["cw"]} and identical in {sh["n"] - sh["cb"] - sh["cw"]} '
                 f'(sign test $p={fmt_p(sh["cp"])}$), better in {sh["bb"]} of {sh["nb"]} buildings and ${sh["all"]:+.1f}$\\% overall.')
-    cap += r' This set chose the second submission (Section~\ref{sec:final}); Table~\ref{tab:holdout} is the untouched test.}'
+    if pw is not None:
+        cap += (r' The last column gives the ratio of row mean loss to pid\_water on the same cells '
+                f'(pid\\_water: {mean(pw[k] for k in keys):.4f} over the 30 cells).')
+    cap += r' We selected the entries on this set before generating the hold-out set.}'
+    extra = 1 if pw is not None else 0
     lines = [
         r'\begin{table}[t]',
         r'\centering',
@@ -147,60 +159,119 @@ def table2():
         r'\label{tab:stress}',
         r'\small',
         r'\setlength{\tabcolsep}{4pt}',
-        r'\resizebox{\linewidth}{!}{\begin{tabular}{l' + 'r' * (len(wx) + 1) + '}',
+        r'\resizebox{\linewidth}{!}{\begin{tabular}{l' + 'r' * (len(wx) + 1 + extra) + '}',
         r'\toprule',
-        r'Building & ' + ' & '.join(wname[w] for w in wx) + r' & All \\',
+        r'Building & ' + ' & '.join(wname[w] for w in wx) + r' & All' + (r' & $\div$\,pid\_water' if pw is not None else '') + r' \\',
         r'\midrule',
     ]
 
+    def ratio(sel, x=a):
+        if pw is None:
+            return ''
+        ks = [k for k in keys if sel(k)]
+        return f' & {mean(x[k] for k in ks) / mean(pw[k] for k in ks):.3f}'
+
     def cell(sel, x=a):
         ks = [k for k in keys if sel(k)]
-        sa, sb = mean(x[k] for k in ks), mean(b[k] for k in ks)
-        return f'{sa:.4f} (' + pct((sa / sb - 1) * 100) + '\\%)'
+        return f'{mean(x[k] for k in ks):.5f}'
 
     for bl in blds:
         cells = [cell(lambda k, bl=bl, w=w: k == f'{bl}/{w}') for w in wx]
         cells.append(cell(lambda k, bl=bl: k.startswith(bl + '/')))
-        lines.append(bl.replace('stress_', '').upper() + ' & ' + ' & '.join(cells) + r' \\')
+        lines.append(bl.replace('stress_', '').upper() + ' & ' + ' & '.join(cells)
+                     + ratio(lambda k, bl=bl: k.startswith(bl + '/')) + r' \\')
     lines.append(r'\midrule')
     cells = [cell(lambda k, w=w: k.endswith('/' + w)) for w in wx] + [cell(lambda k: True)]
-    lines.append('All, srr-s255 & ' + ' & '.join(cells) + r' \\')
+    lines.append('All, srr-s255 & ' + ' & '.join(cells) + ratio(lambda k: True) + r' \\')
+    cells = [cell(lambda k, w=w: k.endswith('/' + w), b) for w in wx] + [cell(lambda k: True, b)]
+    lines.append('All, deepfine & ' + ' & '.join(cells) + ratio(lambda k: True, b) + r' \\')
     if h is not None:
         cells = [cell(lambda k, w=w: k.endswith('/' + w), h) for w in wx] + [cell(lambda k: True, h)]
-        lines.append('All, hs340 & ' + ' & '.join(cells) + r' \\')
+        lines.append('All, hs340 & ' + ' & '.join(cells) + ratio(lambda k: True, h) + r' \\')
+    if pw is not None:
+        cells = [cell(lambda k, w=w: k.endswith('/' + w), pw) for w in wx] + [cell(lambda k: True, pw)]
+        lines.append('All, pid\\_water & ' + ' & '.join(cells) + ratio(lambda k: True, pw) + r' \\')
     lines += [r'\bottomrule', r'\end{tabular}}', r'\end{table}', '']
     return '\n'.join(lines)
 
 
-HOLDOUT = [('holdout-srr-s255', 'srr-s255 (ours)'), ('holdout-srr', 'srr (base)'),
-           ('holdout-hs340', 'hs340'), ('holdout-deepfine', 'deepfine')]
+HOLDOUT = [('holdout-srr-s255', 'srr-s255'), ('holdout-srr', 'srr (base)'),
+           ('holdout-hs340', 'hs340'), ('holdout-deepfine', 'deepfine'), ('holdout-pidwater', 'pid\\_water (starter)')]
+HOLDOUT_PRETTY = {  # tools/gen_holdout_set.py
+    'holdout_atlanta_p3_5': r'Atlanta $+3$\,K', 'holdout_denver_m5_3': r'Denver $-5$\,K',
+    'holdout_fairbanks_m4_2': r'Fairbanks $-4$\,K', 'holdout_minneapolis_8': 'Minn. Oct.',
+    'holdout_singapore_p1_6': r'Singapore $+1$\,K',
+}
+
+
+def holdout_runs():
+    runs = {}
+    for r, _ in HOLDOUT:
+        x = maybe(r)
+        if x is not None and len(x) == 30:
+            runs[r] = {k.rstrip('/'): v for k, v in x.items()}
+    assert len(runs) == len(HOLDOUT)
+    return runs
+
+
+def table_holdout_cells():
+    """Appendix: srr-s255 on every hold-out building x weather, difference to deepfine."""
+    runs = holdout_runs()
+    a, b = runs['holdout-srr-s255'], runs['holdout-deepfine']
+    keys = sorted(set(a) & set(b))
+    assert len(keys) == 30, len(keys)
+    blds = sorted({k.split('/')[0] for k in keys})
+    wx = sorted({k.split('/')[1] for k in keys})
+
+
+    def cell(sel, overall=False):
+        ks = [k for k in keys if sel(k)]
+        sa, sb = mean(a[k] for k in ks), mean(b[k] for k in ks)
+        delta = 100 * (sa/sb - 1)
+        return (f'{sa:.5f} / ' if overall else '') + f'{delta:+.2f}'
+
+    cap = (r'\caption{Hold-out loss of srr-s255 relative to deepfine, in percent. Negative values favour srr-s255. '
+           r'The last column gives mean absolute reward followed by the relative change in percent. '
+           r'Table~\ref{tab:holdout} gives absolute scores by weather.}')
+    lines = [r'\begin{table}[h]', r'\centering', cap, r'\label{tab:holdout-cells}', r'\small', r'\setlength{\tabcolsep}{3pt}',
+             r'\resizebox{\linewidth}{!}{\begin{tabular}{l' + 'r' * (len(wx) + 1) + '}', r'\toprule',
+             r'Building & ' + ' & '.join(HOLDOUT_PRETTY.get(w, w) for w in wx) + r' & Mean and $\Delta$\% \\', r'\midrule']
+    for bl in blds:
+        cells = [cell(lambda k, bl=bl, w=w: k == f'{bl}/{w}') for w in wx] + [cell(lambda k, bl=bl: k.startswith(bl + '/'), True)]
+        lines.append(bl.replace('holdout_', '').upper() + ' & ' + ' & '.join(cells) + r' \\')
+    lines.append(r'\midrule')
+    cells = [cell(lambda k, w=w: k.endswith('/' + w)) for w in wx] + [cell(lambda k: True, True)]
+    lines.append('All & ' + ' & '.join(cells) + r' \\')
+    lines += [r'\bottomrule', r'\end{tabular}}', r'\end{table}', '']
+    return '\n'.join(lines)
 
 
 def table4():
-    runs = {r: load(NEW, r) for r, _ in HOLDOUT if (NEW / r / 'eval_results.json').exists()}
+    runs = holdout_runs()
     if 'holdout-srr-s255' not in runs or 'holdout-deepfine' not in runs:
         return None
     keys = sorted(set.intersection(*(set(v) for v in runs.values())))
     assert len(keys) == 30, len(keys)
     wx = sorted({k.split('/')[1] for k in keys})
-    pretty = {  # tools/gen_holdout_set.py
-        'holdout_atlanta_p3_5': r'Atlanta $+3$\,K', 'holdout_denver_m5_3': r'Denver $-5$\,K',
-        'holdout_fairbanks_m4_2': r'Fairbanks $-4$\,K', 'holdout_minneapolis_8': 'Minneapolis Oct.',
-        'holdout_singapore_p1_6': r'Singapore $+1$\,K',
-    }
+    pretty = HOLDOUT_PRETTY
+    pw = runs.get('holdout-pidwater')
     ref = runs['holdout-deepfine']
     s = paired_stats(runs['holdout-srr-s255'], ref)
     cap = (r'\caption{Hold-out set, built after every selection and scored once per policy: 6 new buildings (seeds 300--305, a different $\pm$10\% perturbation) $\times$ 5 weathers not used for training or stress testing, full 30-day episodes. '
-           r'Mean $|$reward$|$ by weather and overall (lower is better); brackets: relative difference to deepfine. '
+           r'Mean $|$reward$|$ by weather and overall (lower is better). '
            f'srr-s255 is better than deepfine in {s["cb"]} of {s["n"]} scenarios ($p={fmt_p(s["cp"])}$) and in {s["bb"]} of {s["nb"]} buildings ($p={fmt_p(s["bp"])}$); per-building differences range from ${s["bmax"]:.1f}$\\% to ${s["bmin"]:.1f}$\\%.')
     if 'holdout-hs340' in runs:
         sh = paired_stats(runs['holdout-srr-s255'], runs['holdout-hs340'])
         cap += (f' Against hs340, srr-s255 is better in {sh["cb"]} scenarios, worse in {sh["cw"]} and identical in {sh["n"] - sh["cb"] - sh["cw"]} '
                 f'(sign test $p={fmt_p(sh["cp"])}$), better in {sh["bb"]} of {sh["nb"]} buildings and ${sh["all"]:+.1f}$\\% overall.')
-    cap += '}'
+    if pw is not None:
+        cap += r' The last column gives the ratio of mean loss to pid\_water.'
+    cap += r' Every scenario is listed in Table~\ref{tab:holdout-cells}.}'
+    extra = 1 if pw is not None else 0
     lines = [r'\begin{table}[t]', r'\centering', cap, r'\label{tab:holdout}', r'\small', r'\setlength{\tabcolsep}{4pt}',
-             r'\resizebox{\linewidth}{!}{\begin{tabular}{l' + 'r' * (len(wx) + 1) + '}', r'\toprule',
-             r'Policy & ' + ' & '.join(pretty.get(w, w) for w in wx) + r' & All \\', r'\midrule']
+             r'\resizebox{\linewidth}{!}{\begin{tabular}{l' + 'r' * (len(wx) + 1 + extra) + '}', r'\toprule',
+             r'Policy & ' + ' & '.join(pretty.get(w, w) for w in wx) + r' & All'
+             + (r' & $\div$\,pid\_water' if pw is not None else '') + r' \\', r'\midrule']
     for run, label in HOLDOUT:
         if run not in runs:
             continue
@@ -208,8 +279,9 @@ def table4():
         cells = []
         for sel in [lambda k, w=w: k.split('/')[1] == w for w in wx] + [lambda k: True]:
             ks = [k for k in keys if sel(k)]
-            sa, sb = mean(x[k] for k in ks), mean(ref[k] for k in ks)
-            cells.append(f'{sa:.5f}' + ('' if run == 'holdout-deepfine' else ' (' + pct((sa / sb - 1) * 100) + '\\%)'))
+            cells.append(f'{mean(x[k] for k in ks):.5f}')
+        if pw is not None:
+            cells.append(f'{mean(x[k] for k in keys) / mean(pw[k] for k in keys):.3f}')
         lines.append(label + ' & ' + ' & '.join(cells) + r' \\')
     lines += [r'\bottomrule', r'\end{tabular}}', r'\end{table}', '']
     return '\n'.join(lines)
@@ -222,6 +294,7 @@ out.mkdir(parents=True, exist_ok=True)
 t4 = table4()
 if t4:
     (out / 'tab_holdout.tex').write_text(t4, encoding='utf-8')
-for f in ('tab_v2_audit.tex', 'tab_stress.tex', 'tab_holdout.tex'):
+    (out / 'tab_holdout_cells.tex').write_text(table_holdout_cells(), encoding='utf-8')
+for f in ('tab_v2_audit.tex', 'tab_stress.tex', 'tab_holdout.tex', 'tab_holdout_cells.tex'):
     if (out / f).exists():
         print((out / f).read_text(encoding='utf-8'))

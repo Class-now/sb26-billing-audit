@@ -1,0 +1,452 @@
+[
+ {
+  "key": "stress_b1/stress_fairbanks_m8_1",
+  "mean_reward": -0.6223909113285493,
+  "num_steps": 2016,
+  "sec_per_step": 0.20021209889461125,
+  "wall": 428.6595320701599,
+  "mean_normalized_productivity_regret": -0.326716573775879,
+  "mean_normalized_energy_cost": 0.8183840869662364,
+  "mean_normalized_carbon_emission": 1.3134207484584164,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b1/stress_phoenix_p4_5",
+  "mean_reward": -0.1563739268055961,
+  "num_steps": 2016,
+  "sec_per_step": 0.20044743163245066,
+  "wall": 428.76044178009033,
+  "mean_normalized_productivity_regret": -0.13936361943169254,
+  "mean_normalized_energy_cost": 0.275195781524258,
+  "mean_normalized_carbon_emission": 0.08858299469662483,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b1/stress_minneapolis_6",
+  "mean_reward": -0.020019119847481146,
+  "num_steps": 2016,
+  "sec_per_step": 0.200913743485534,
+  "wall": 429.1164662837982,
+  "mean_normalized_productivity_regret": -0.024695362864797118,
+  "mean_normalized_energy_cost": 0.02111614522244862,
+  "mean_normalized_carbon_emission": 0.004893365422763704,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b1/stress_minneapolis_2",
+  "mean_reward": -0.1557200639242457,
+  "num_steps": 2016,
+  "sec_per_step": 0.20080429433830202,
+  "wall": 429.57614040374756,
+  "mean_normalized_productivity_regret": -0.09222574826673649,
+  "mean_normalized_energy_cost": 0.20105908304477843,
+  "mean_normalized_carbon_emission": 0.3008639915442184,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b1/stress_singapore_p2_3",
+  "mean_reward": -0.07180892000432655,
+  "num_steps": 2016,
+  "sec_per_step": 0.20014904652323043,
+  "wall": 425.2652266025543,
+  "mean_normalized_productivity_regret": -0.06641013265904067,
+  "mean_normalized_energy_cost": 0.11990066569775254,
+  "mean_normalized_carbon_emission": 0.03991353681949332,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b2/stress_minneapolis_2",
+  "mean_reward": -0.12390684337349249,
+  "num_steps": 2016,
+  "sec_per_step": 0.23602073710589183,
+  "wall": 497.9699103832245,
+  "mean_normalized_productivity_regret": -0.12550237519474375,
+  "mean_normalized_energy_cost": 0.09721342170941791,
+  "mean_normalized_carbon_emission": 0.14581367021389544,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b2/stress_fairbanks_m8_1",
+  "mean_reward": -0.4566741566619847,
+  "num_steps": 2016,
+  "sec_per_step": 0.23618478410773808,
+  "wall": 498.5395972728729,
+  "mean_normalized_productivity_regret": -0.28308049677353764,
+  "mean_normalized_energy_cost": 0.5515478006155818,
+  "mean_normalized_carbon_emission": 0.8825814981923291,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b2/stress_minneapolis_6",
+  "mean_reward": -0.019218640785080454,
+  "num_steps": 2016,
+  "sec_per_step": 0.23756337863585306,
+  "wall": 500.5204801559448,
+  "mean_normalized_productivity_regret": -0.025158319753476432,
+  "mean_normalized_energy_cost": 0.016360806054503234,
+  "mean_normalized_carbon_emission": 0.004257438605817596,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b3/stress_fairbanks_m8_1",
+  "mean_reward": -0.3260155942656898,
+  "num_steps": 2016,
+  "sec_per_step": 0.17490638449551568,
+  "wall": 369.902268409729,
+  "mean_normalized_productivity_regret": -0.2642349227006355,
+  "mean_normalized_energy_cost": 0.3199928529504668,
+  "mean_normalized_carbon_emission": 0.5173803496789564,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b3/stress_minneapolis_2",
+  "mean_reward": -0.0624494457890597,
+  "num_steps": 2016,
+  "sec_per_step": 0.17523499850242857,
+  "wall": 370.71184396743774,
+  "mean_normalized_productivity_regret": -0.07349326683989992,
+  "mean_normalized_energy_cost": 0.03566014040985638,
+  "mean_normalized_carbon_emission": 0.05610728895078951,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b2/stress_phoenix_p4_5",
+  "mean_reward": -0.16065436634582714,
+  "num_steps": 2016,
+  "sec_per_step": 0.24667579810770732,
+  "wall": 519.1624410152435,
+  "mean_normalized_productivity_regret": -0.16687040748827656,
+  "mean_normalized_energy_cost": 0.22373994829254187,
+  "mean_normalized_carbon_emission": 0.07892066117843598,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b2/stress_singapore_p2_3",
+  "mean_reward": -0.11969946354331894,
+  "num_steps": 2016,
+  "sec_per_step": 0.24434496202166117,
+  "wall": 514.6757478713989,
+  "mean_normalized_productivity_regret": -0.12877035168177883,
+  "mean_normalized_energy_cost": 0.14797622230328253,
+  "mean_normalized_carbon_emission": 0.06421004011125271,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b3/stress_minneapolis_6",
+  "mean_reward": -0.023519547269607585,
+  "num_steps": 2016,
+  "sec_per_step": 0.17729264888025464,
+  "wall": 375.36306834220886,
+  "mean_normalized_productivity_regret": -0.031695005012893705,
+  "mean_normalized_energy_cost": 0.01827648867549489,
+  "mean_normalized_carbon_emission": 0.00423623266599966,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b3/stress_phoenix_p4_5",
+  "mean_reward": -0.06313195059890368,
+  "num_steps": 2016,
+  "sec_per_step": 0.1752302431397968,
+  "wall": 372.73898935317993,
+  "mean_normalized_productivity_regret": -0.06727942724890974,
+  "mean_normalized_energy_cost": 0.08921822535116267,
+  "mean_normalized_carbon_emission": 0.024603245459404986,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b3/stress_singapore_p2_3",
+  "mean_reward": -0.031963134006413645,
+  "num_steps": 2016,
+  "sec_per_step": 0.17599819364055755,
+  "wall": 371.41572666168213,
+  "mean_normalized_productivity_regret": -0.03734593990090602,
+  "mean_normalized_energy_cost": 0.03885068077374493,
+  "mean_normalized_carbon_emission": 0.008927169712958656,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b4/stress_fairbanks_m8_1",
+  "mean_reward": -0.5013966853973056,
+  "num_steps": 2016,
+  "sec_per_step": 0.2652266587293337,
+  "wall": 559.0422894954681,
+  "mean_normalized_productivity_regret": -0.29953424428545294,
+  "mean_normalized_energy_cost": 0.6177567975020561,
+  "mean_normalized_carbon_emission": 0.9906238986015437,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b4/stress_minneapolis_2",
+  "mean_reward": -0.12110457266958076,
+  "num_steps": 2016,
+  "sec_per_step": 0.2644672693004684,
+  "wall": 558.5447115898132,
+  "mean_normalized_productivity_regret": -0.09005047211475256,
+  "mean_normalized_energy_cost": 0.13565697593292006,
+  "mean_normalized_carbon_emission": 0.19971447098000752,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b4/stress_minneapolis_6",
+  "mean_reward": -0.014331419352031624,
+  "num_steps": 2016,
+  "sec_per_step": 0.2665321452040521,
+  "wall": 561.7221851348877,
+  "mean_normalized_productivity_regret": -0.01945048269151118,
+  "mean_normalized_energy_cost": 0.010797048569757963,
+  "mean_normalized_carbon_emission": 0.002508599968439826,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b4/stress_phoenix_p4_5",
+  "mean_reward": -0.21256722882984802,
+  "num_steps": 2016,
+  "sec_per_step": 0.2661304664280679,
+  "wall": 561.0937652587891,
+  "mean_normalized_productivity_regret": -0.22259881820655353,
+  "mean_normalized_energy_cost": 0.28674535377199173,
+  "mean_normalized_carbon_emission": 0.10829433522967664,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b4/stress_singapore_p2_3",
+  "mean_reward": -0.10397014979896214,
+  "num_steps": 2016,
+  "sec_per_step": 0.26530653332907056,
+  "wall": 559.0122890472412,
+  "mean_normalized_productivity_regret": -0.11246755020467736,
+  "mean_normalized_energy_cost": 0.12852805449562318,
+  "mean_normalized_carbon_emission": 0.05392004300997614,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b5/stress_fairbanks_m8_1",
+  "mean_reward": -0.5636412404286285,
+  "num_steps": 2016,
+  "sec_per_step": 0.1694003947907024,
+  "wall": 359.77625012397766,
+  "mean_normalized_productivity_regret": -0.35066548891602056,
+  "mean_normalized_energy_cost": 0.6777406468898999,
+  "mean_normalized_carbon_emission": 1.0884690874200815,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b5/stress_minneapolis_2",
+  "mean_reward": -0.15912839018369956,
+  "num_steps": 2016,
+  "sec_per_step": 0.16903144334043776,
+  "wall": 360.53238463401794,
+  "mean_normalized_productivity_regret": -0.09749209002355143,
+  "mean_normalized_energy_cost": 0.2017351599040142,
+  "mean_normalized_carbon_emission": 0.3014305218776927,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b5/stress_minneapolis_6",
+  "mean_reward": -0.016061411285175523,
+  "num_steps": 2016,
+  "sec_per_step": 0.16868437294449126,
+  "wall": 356.9237868785858,
+  "mean_normalized_productivity_regret": -0.021785978387316707,
+  "mean_normalized_energy_cost": 0.012128725783311114,
+  "mean_normalized_carbon_emission": 0.0028203956607797858,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b6/stress_fairbanks_m8_1",
+  "mean_reward": -0.5420158968518947,
+  "num_steps": 2016,
+  "sec_per_step": 0.08459941889085466,
+  "wall": 179.81721544265747,
+  "mean_normalized_productivity_regret": -0.33034931163170506,
+  "mean_normalized_energy_cost": 0.6606550269942899,
+  "mean_normalized_carbon_emission": 1.0583765179825793,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b6/stress_minneapolis_2",
+  "mean_reward": -0.12160191331939507,
+  "num_steps": 2016,
+  "sec_per_step": 0.08443029485051594,
+  "wall": 179.11206579208374,
+  "mean_normalized_productivity_regret": -0.07738161903929837,
+  "mean_normalized_energy_cost": 0.14620327459629656,
+  "mean_normalized_carbon_emission": 0.22966143412766485,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b5/stress_phoenix_p4_5",
+  "mean_reward": -0.1629592527420928,
+  "num_steps": 2016,
+  "sec_per_step": 0.1680683529093152,
+  "wall": 356.38290786743164,
+  "mean_normalized_productivity_regret": -0.16489193127684607,
+  "mean_normalized_energy_cost": 0.24015702813399942,
+  "mean_normalized_carbon_emission": 0.07996344119376209,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b5/stress_singapore_p2_3",
+  "mean_reward": -0.10740130316766486,
+  "num_steps": 2016,
+  "sec_per_step": 0.16770402472170573,
+  "wall": 355.25126242637634,
+  "mean_normalized_productivity_regret": -0.11457523338206571,
+  "mean_normalized_energy_cost": 0.13708640893899082,
+  "mean_normalized_carbon_emission": 0.0561944063661969,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b6/stress_minneapolis_6",
+  "mean_reward": -0.02033053284876154,
+  "num_steps": 2016,
+  "sec_per_step": 0.08460131429490589,
+  "wall": 178.96367239952087,
+  "mean_normalized_productivity_regret": -0.02742305584024507,
+  "mean_normalized_energy_cost": 0.01572805193615158,
+  "mean_normalized_carbon_emission": 0.0036554448732001926,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b6/stress_phoenix_p4_5",
+  "mean_reward": -0.17708821599265478,
+  "num_steps": 2016,
+  "sec_per_step": 0.07068344927023328,
+  "wall": 151.0370728969574,
+  "mean_normalized_productivity_regret": -0.17950007007161659,
+  "mean_normalized_energy_cost": 0.2559061890754651,
+  "mean_normalized_carbon_emission": 0.09103468004725564,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "key": "stress_b6/stress_singapore_p2_3",
+  "mean_reward": -0.11696106856207836,
+  "num_steps": 2016,
+  "sec_per_step": 0.05849937680694792,
+  "wall": 125.98285603523254,
+  "mean_normalized_productivity_regret": -0.12333418098638677,
+  "mean_normalized_energy_cost": 0.14967080987174533,
+  "mean_normalized_carbon_emission": 0.06513199062287424,
+  "weights": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ }
+]

@@ -1,17 +1,17 @@
 \begin{table}[t]
 \centering
-\caption{Interventions that failed on the fixed simulator. Top: one-week rewards (higher is better) on four scenarios, base hs340. Bottom: 30-scenario mean $|$reward$|$ (lower is better) for the standby band of the final controller and its unchanged base. Every lever the loss decomposition pointed to is already used by the base.}
+\caption{Interventions on the corrected simulator. Both panels report mean $|$reward$|$ (lower is better). Top, one week in four scenarios with hs340 as the base. Bottom, standby bands over all 30 development scenarios of 30 days each.}
 \label{tab:rejected}
 \small
 \resizebox{\linewidth}{!}{\begin{tabular}{lrrrrl}
 \toprule
 Intervention & Fairbanks 1 & Fairbanks 8 & Denver 2 & Atlanta 2 & Note \\
 \midrule
-hs340 (base) & -0.04018 & -0.01443 & -0.00314 & -0.00079 &  \\
-Static pressure 200 Pa while heating & -0.04213 & -0.01464 & -0.00319 & -0.00079 & regret $\times$3.8 \\
-Same, only if no damper exceeds 1 & -0.04018 & -0.01443 & -0.00314 & -0.00079 & never triggers \\
-Pre-conditioning 1.0$\to$0.5 h & -0.04030 & -0.01459 & -0.00319 & -0.00079 & gas $-0.5$\%, regret $+$40--90\% \\
-Pre-conditioning 1.0$\to$0.25 h & -0.04050 & -0.01477 & -0.00330 & -0.00080 & worse \\
+hs340 (base) & 0.04018 & 0.01443 & 0.00314 & 0.00079 &  \\
+Static pressure 200 Pa while heating & 0.04213 & 0.01464 & 0.00319 & 0.00079 & regret $\times$3.8 \\
+Same, only if no damper exceeds 1 & 0.04018 & 0.01443 & 0.00314 & 0.00079 & never triggers \\
+Pre-conditioning 1.0$\to$0.5 h & 0.04030 & 0.01459 & 0.00319 & 0.00079 & gas $-0.5$\%, regret $+$40--90\% \\
+Pre-conditioning 1.0$\to$0.25 h & 0.04050 & 0.01477 & 0.00330 & 0.00080 & worse \\
 \midrule
 srr base, standby 274--307 K & \multicolumn{4}{c}{0.00685} & +0.75\% vs final \\
 srr, standby 274--315 K & \multicolumn{4}{c}{0.00684} & +0.67\% vs final \\

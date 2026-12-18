@@ -1,22 +1,24 @@
 \begin{table}[t]
 \centering
-\caption{Stress (selection) set: 6 unseen buildings (dimensions and materials perturbed by up to $\pm$12\%, new seeds) $\times$ 5 harsh one-week weathers. Each cell: srr-s255 mean $|$reward$|$ and, in brackets, its relative difference to deepfine (negative = srr-s255 better). srr-s255 is better in 29 of 30 cells (two-sided sign test $p=5.8\times10^{-8}$, treating cells as independent) and in 6 of 6 buildings ($p=0.031$, the smallest value six buildings allow); the per-building difference ranges from $-4.4$\% to $-9.5$\%. The B3--Singapore score is 0.14\% higher before rounding. The bottom row scores hs340 on the same cells (difference to deepfine); against hs340, srr-s255 is better in 17 cells, worse in 4 and identical in 9 (sign test $p=0.007$), better in 6 of 6 buildings and $-8.7$\% overall. This set chose the second submission (Section~\ref{sec:final}); Table~\ref{tab:holdout} is the untouched test.}
+\caption{Stress (selection) set: 6 unseen buildings (dimensions and materials perturbed by up to $\pm$12\%, new seeds) $\times$ 5 harsh one-week weathers. Rows B1--B6 give mean $|$reward$|$ for srr-s255. Figure~\ref{fig:stress} shows differences from deepfine. srr-s255 is better in 29 of 30 cells (two-sided sign test $p=5.8\times10^{-8}$, treating cells as independent) and in 6 of 6 buildings ($p=0.031$, the smallest value six buildings allow); the per-building difference ranges from $-4.4$\% to $-9.5$\%. The B3--Singapore score is 0.14\% higher before rounding. Against hs340, srr-s255 is better in 17 cells, worse in 4 and identical in 9 (sign test $p=0.007$), better in 6 of 6 buildings and $-8.7$\% overall. The last column gives the ratio of row mean loss to pid\_water on the same cells (pid\_water: 0.1785 over the 30 cells). We selected the entries on this set before generating the hold-out set.}
 \label{tab:stress}
 \small
 \setlength{\tabcolsep}{4pt}
-\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrr}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrr}
 \toprule
-Building & Fairbanks $-8$\,K & Minneapolis 2 & Minneapolis 6 & Phoenix $+4$\,K & Singapore $+2$\,K & All \\
+Building & Fairbanks $-8$\,K & Minn. Feb. & Minn. Aug. & Phoenix $+4$\,K & Singapore $+2$\,K & All & $\div$\,pid\_water \\
 \midrule
-B1 & 0.0665 (-8\%) & 0.0261 (-6\%) & 0.0036 ($\pm$0\%) & 0.0177 (-4\%) & 0.0096 ($\pm$0\%) & 0.0247 (-6\%) \\
-B2 & 0.0349 (-12\%) & 0.0137 (-7\%) & 0.0023 (-2\%) & 0.0092 (-5\%) & 0.0051 (-1\%) & 0.0130 (-9\%) \\
-B3 & 0.0251 (-6\%) & 0.0076 (-7\%) & 0.0029 ($\pm$0\%) & 0.0094 ($\pm$0\%) & 0.0057 ($\pm$0\%) & 0.0101 (-4\%) \\
-B4 & 0.0428 (-8\%) & 0.0170 (-3\%) & 0.0018 (-1\%) & 0.0092 (-2\%) & 0.0048 ($\pm$0\%) & 0.0151 (-6\%) \\
-B5 & 0.0675 (-9\%) & 0.0269 (-7\%) & 0.0021 (-2\%) & 0.0130 (-5\%) & 0.0063 (-1\%) & 0.0231 (-8\%) \\
-B6 & 0.0515 (-13\%) & 0.0206 (-8\%) & 0.0026 (-2\%) & 0.0133 (-2\%) & 0.0067 (-1\%) & 0.0189 (-9\%) \\
+B1 & 0.06655 & 0.02612 & 0.00358 & 0.01768 & 0.00956 & 0.02470 & 0.120 \\
+B2 & 0.03495 & 0.01372 & 0.00229 & 0.00917 & 0.00508 & 0.01304 & 0.074 \\
+B3 & 0.02511 & 0.00755 & 0.00292 & 0.00942 & 0.00574 & 0.01015 & 0.100 \\
+B4 & 0.04280 & 0.01704 & 0.00183 & 0.00915 & 0.00483 & 0.01513 & 0.079 \\
+B5 & 0.06749 & 0.02690 & 0.00208 & 0.01296 & 0.00626 & 0.02314 & 0.115 \\
+B6 & 0.05149 & 0.02056 & 0.00261 & 0.01325 & 0.00668 & 0.01892 & 0.097 \\
 \midrule
-All, srr-s255 & 0.0481 (-10\%) & 0.0186 (-6\%) & 0.0026 (-1\%) & 0.0119 (-3\%) & 0.0064 ($\pm$0\%) & 0.0175 (-7\%) \\
-All, hs340 & 0.0562 (+6\%) & 0.0188 (-5\%) & 0.0026 ($\pm$0\%) & 0.0120 (-3\%) & 0.0064 ($\pm$0\%) & 0.0192 (+2\%) \\
+All, srr-s255 & 0.04806 & 0.01865 & 0.00255 & 0.01194 & 0.00636 & 0.01751 & 0.098 \\
+All, deepfine & 0.05320 & 0.01989 & 0.00258 & 0.01233 & 0.00638 & 0.01888 & 0.106 \\
+All, hs340 & 0.05625 & 0.01880 & 0.00258 & 0.01195 & 0.00636 & 0.01919 & 0.108 \\
+All, pid\_water & 0.50202 & 0.12399 & 0.01891 & 0.15546 & 0.09197 & 0.17847 & 1.000 \\
 \bottomrule
 \end{tabular}}
 \end{table}
